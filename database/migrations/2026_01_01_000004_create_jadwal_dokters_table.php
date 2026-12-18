@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('jadwal_dokters',function(Blueprint $t){$t->id();$t->foreignId('dokter_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();$t->foreignId('poli_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();$t->string('hari',10);$t->time('jam_mulai');$t->time('jam_selesai');$t->unsignedSmallInteger('kuota')->default(10);$t->boolean('aktif')->default(true);$t->timestamps();$t->index(['dokter_id','hari','aktif']);}); } public function down(): void {Schema::dropIfExists('jadwal_dokters');} };

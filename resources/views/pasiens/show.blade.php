@@ -1,0 +1,2 @@
+@extends('layouts.app')
+@section('content')<div class="container"><h1>Detail Pasien</h1><p>Nama: {{ $pasien->user->name }}</p><p>Email: {{ $pasien->user->email }}</p><p>NIK: {{ $pasien->nik }}</p><p>Tanggal lahir: {{ optional($pasien->tanggal_lahir)->format('d-m-Y') }}</p><p>Jenis kelamin: {{ $pasien->jenis_kelamin }}</p><p>Alamat: {{ $pasien->alamat }}</p><p>Telepon: {{ $pasien->no_telepon }}</p><a href="{{ route('pasiens.index') }}">Kembali</a></div>@endsection

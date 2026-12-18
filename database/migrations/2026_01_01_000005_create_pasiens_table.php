@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('pasiens',function(Blueprint $t){$t->id();$t->foreignId('user_id')->unique()->constrained()->cascadeOnUpdate()->cascadeOnDelete();$t->string('nik',16)->unique();$t->date('tanggal_lahir')->nullable();$t->enum('jenis_kelamin',['L','P'])->nullable();$t->text('alamat')->nullable();$t->string('no_telepon',20)->nullable();$t->timestamps();}); } public function down(): void {Schema::dropIfExists('pasiens');} };
