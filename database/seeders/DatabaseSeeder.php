@@ -13,57 +13,67 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Membuat akun Administrator
-        $admin = User::create([
-            'name' => 'Administrator KlinikQ',
-            'email' => 'admin@klinikq.test',
-            'password' => 'password',
-            'role' => 'admin',
-        ]);
+        // Membuat akun admin
+        User::firstOrCreate(
+            ['email' => 'admin@klinikq.test'],
+            [
+                'name' => 'Administrator KlinikQ',
+                'password' => 'password',
+                'role' => 'admin',
+            ]
+        );
 
-        // Membuat akun Pasien Demo
-        $u = User::create([
-            'name' => 'Pasien Demo',
-            'email' => 'pasien@klinikq.test',
-            'password' => 'password',
-            'role' => 'pasien',
-        ]);
+        // Membuat akun pasien demo
+        $user = User::firstOrCreate(
+            ['email' => 'pasien@klinikq.test'],
+            [
+                'name' => 'Pasien Demo',
+                'password' => 'password',
+                'role' => 'pasien',
+            ]
+        );
 
         // Membuat data pasien
-        Pasien::create([
-            'user_id' => $u->id,
-            'nik' => '3276010101990001',
-            'tanggal_lahir' => '1999-01-01',
-            'jenis_kelamin' => 'L',
-            'alamat' => 'Bogor',
-            'no_telepon' => '081234567890',
-        ]);
+        Pasien::firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'nik' => '3276010101990001',
+                'tanggal_lahir' => '1999-01-01',
+                'jenis_kelamin' => 'L',
+                'alamat' => 'Bogor',
+                'no_telepon' => '081234567890',
+            ]
+        );
 
         // Membuat data poli
-        $p1 = Poli::create([
-            'nama' => 'Poli Umum',
-            'deskripsi' => 'Pemeriksaan kesehatan umum',
-        ]);
+        $poliUmum = Poli::firstOrCreate(
+            ['nama' => 'Poli Umum'],
+            ['deskripsi' => 'Pemeriksaan kesehatan umum']
+        );
 
-        $p2 = Poli::create([
-            'nama' => 'Poli Gigi',
-            'deskripsi' => 'Pemeriksaan kesehatan gigi',
-        ]);
+        $poliGigi = Poli::firstOrCreate(
+            ['nama' => 'Poli Gigi'],
+            ['deskripsi' => 'Pemeriksaan kesehatan gigi']
+        );
 
-        // Membuat dokter beserta jadwal praktik
-        foreach ([
-            [$p1, 'dr. Andi Pratama', 'Dokter Umum'],
-            [$p2, 'drg. Sinta', 'Dokter Gigi'],
-        ] as [$p, $nama, $sp]) {
+        // Membuat dokter dan jadwal praktik
+        $dokterData = [
+            [$poliUmum, 'dr. Andi Pratama', 'Dokter Umum'],
+            [$poliGigi, 'drg. Sinta', 'Dokter Gigi'],
+        ];
 
-            $d = Dokter::create([
-                'poli_id' => $p->id,
-                'nama' => $nama,
-                'spesialisasi' => $sp,
-                'aktif' => true,
-            ]);
+        foreach ($dokterData as [$poli, $nama, $spesialisasi]) {
+            $dokter = Dokter::firstOrCreate(
+                [
+                    'poli_id' => $poli->id,
+                    'nama' => $nama,
+                ],
+                [
+                    'spesialisasi' => $spesialisasi,
+                    'aktif' => true,
+                ]
+            );
 
-            // Membuat jadwal praktik setiap hari kerja
             foreach ([
                 'Senin',
                 'Selasa',
@@ -71,16 +81,19 @@ class DatabaseSeeder extends Seeder
                 'Kamis',
                 'Jumat',
             ] as $hari) {
-
-                JadwalDokter::create([
-                    'dokter_id' => $d->id,
-                    'poli_id' => $p->id,
-                    'hari' => $hari,
-                    'jam_mulai' => '08:00',
-                    'jam_selesai' => '12:00',
-                    'kuota' => 10,
-                    'aktif' => true,
-                ]);
+                JadwalDokter::firstOrCreate(
+                    [
+                        'dokter_id' => $dokter->id,
+                        'hari' => $hari,
+                    ],
+                    [
+                        'poli_id' => $poli->id,
+                        'jam_mulai' => '08:00',
+                        'jam_selesai' => '12:00',
+                        'kuota' => 10,
+                        'aktif' => true,
+                    ]
+                );
             }
         }
     }
